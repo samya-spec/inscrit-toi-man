@@ -1,0 +1,224 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  /* Couleurs principales */
+  --primary: hsl(270, 100%, 65%);
+  --secondary: hsl(180, 100%, 60%);
+  --accent: hsl(320, 100%, 70%);
+
+  /* Couleurs de fond */
+  --background: hsl(220, 25%, 8%);
+  --card: hsl(220, 20%, 12%);
+  --muted: hsl(220, 15%, 18%);
+
+  /* Couleurs spéciales */
+  --raven-purple: hsl(270, 100%, 65%);
+  --electric-cyan: hsl(180, 100%, 60%);
+  --neon-pink: hsl(320, 100%, 70%);
+  --glass-bg: hsla(220, 20%, 12%, 0.7);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--primary),
+    hsl(270, 100%, 75%)
+  );
+  --gradient-electric: linear-gradient(135deg, var(--secondary), var(--accent));
+  --gradient-raven: linear-gradient(
+    135deg,
+    var(--raven-purple),
+    var(--neon-pink)
+  );
+  --gradient-glass: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--background);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: radial-gradient(
+      circle at 15% 50%,
+      rgba(101, 44, 179, 0.1),
+      transparent 25%
+    ),
+    radial-gradient(circle at 85% 30%, rgba(0, 255, 255, 0.1), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(255, 0, 179, 0.1), transparent 25%);
+}
+
+.logo {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.logo_i {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.corbeau {
+  font-size: 3rem;
+  background: var(--gradient-raven);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slogant h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: var(--gradient-raven);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.slogant p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.champs_saisir {
+  width: 100%;
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+.champs_saisir_inter {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nom {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.nom label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nom i {
+  position: absolute;
+  left: 15px;
+  top: 64%;
+  color: rgba(126, 126, 126, 0.329) /*var(--muted)*/;
+}
+
+.nom input {
+  width: 100%;
+  padding: 12px 15px 12px 40px;
+  border-radius: 8px;
+  background: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  font-family: "Inter", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.nom input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+}
+
+.nom input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.checkbox input {
+  margin-right: 10px;
+  margin-top: 3px;
+}
+
+.checkbox a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.checkbox a:hover {
+  text-decoration: underline;
+}
+
+#envoie {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gradient-raven);
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+#envoie:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+.connexion {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.connexion a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.connexion a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .champs_saisir_inter {
+    padding: 20px;
+  }
+
+  .slogant h2 {
+    font-size: 1.5rem;
+  }
+}
